@@ -1,0 +1,87 @@
+{
+  "name": "openusage-vscode-monitor",
+  "displayName": "OpenUsage Monitor",
+  "description": "A polished VS Code dashboard for local OpenUsage metrics, limits, spend, and provider activity.",
+  "version": "0.0.1",
+  "publisher": "carminecoppola",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/carminecoppola/openusage-vscode-monitor.git"
+  },
+  "homepage": "https://github.com/carminecoppola/openusage-vscode-monitor#readme",
+  "bugs": {
+    "url": "https://github.com/carminecoppola/openusage-vscode-monitor/issues"
+  },
+  "keywords": [
+    "openusage",
+    "vscode",
+    "extension",
+    "codex",
+    "copilot",
+    "dashboard",
+    "usage",
+    "tokens"
+  ],
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:openusage.refresh",
+    "onCommand:openusage.showDetails"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "openusage.refresh",
+        "title": "OpenUsage: Refresh"
+      },
+      {
+        "command": "openusage.showDetails",
+        "title": "OpenUsage: Show Details"
+      }
+    ],
+    "configuration": {
+      "title": "OpenUsage Monitor",
+      "properties": {
+        "openusage.endpoint": {
+          "type": "string",
+          "default": "http://127.0.0.1:6736/v1/usage",
+          "description": "OpenUsage local API endpoint."
+        },
+        "openusage.primaryProvider": {
+          "type": "string",
+          "default": "codex",
+          "description": "Provider ID to prioritize in the status bar."
+        },
+        "openusage.refreshIntervalSeconds": {
+          "type": "number",
+          "default": 60,
+          "minimum": 15,
+          "description": "How often the extension refreshes data from OpenUsage."
+        },
+        "openusage.showPlanInStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Append the provider plan label in the status bar."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "package": "vsce package -o outputs/openusage-monitor-0.0.1.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^5.7.2"
+  }
+}
