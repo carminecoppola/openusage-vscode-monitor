@@ -151,6 +151,11 @@ npm run build
 npm run package
 ```
 
+Additional project docs:
+
+- `PUBLISHING.md`
+- `CODEX_SKILLS.md`
+
 ## Recommended repository name
 
 Recommended GitHub repository name:
