@@ -1,10 +1,11 @@
 {
   "name": "openusage-vscode-monitor",
-  "displayName": "OpenUsage Monitor",
-  "description": "A polished VS Code dashboard for local OpenUsage metrics, limits, spend, and provider activity.",
+  "displayName": "OpenUsage for VS Code",
+  "description": "A polished VS Code dashboard for OpenUsage metrics, limits, spend, tokens, and provider activity.",
   "version": "0.0.1",
   "publisher": "carminecoppola",
   "license": "MIT",
+  "icon": "assets/icon.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/carminecoppola/openusage-vscode-monitor.git"
@@ -21,7 +22,8 @@
     "copilot",
     "dashboard",
     "usage",
-    "tokens"
+    "tokens",
+    "developer-tools"
   ],
   "engines": {
     "vscode": "^1.95.0"

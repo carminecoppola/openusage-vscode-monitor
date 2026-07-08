@@ -1,36 +1,51 @@
-# OpenUsage Monitor
+# OpenUsage for VS Code
 
-`OpenUsage Monitor` is a polished VS Code extension that turns the local OpenUsage API into a readable dashboard inside the editor.
+![Icon](./assets/icon.png)
 
-It is designed for people using tools like `Codex`, `Copilot`, and other AI providers tracked by OpenUsage who want to see:
+[![VS Code](https://img.shields.io/badge/VS%20Code-Extension-007ACC?logo=visualstudiocode&logoColor=white)](#installation)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Package Workflow](https://img.shields.io/badge/GitHub%20Actions-Package-blue)](./.github/workflows/package.yml)
 
-- current plan and provider
+`OpenUsage for VS Code` is a polished VS Code extension that brings OpenUsage data directly into your editor.
+
+It is built for developers using tools like `Codex`, `Copilot`, and other AI providers tracked by OpenUsage who want a clean in-editor view of:
+
+- plan and provider
 - spend and token usage
 - session and weekly limits
 - credits and rate-limit resets
-- usage trends over time
+- recent usage trends
 
-## Why this project exists
+## Why this exists
 
-OpenUsage is excellent in the macOS menu bar, but many developers spend the whole day inside VS Code. This extension brings the same visibility closer to the actual coding workflow, with a compact mode for day-to-day use and a more executive mode for fast scanning.
+OpenUsage is already great in the macOS menu bar, but many developers spend their whole day in VS Code. This project brings the same visibility closer to the coding workflow with:
 
-It also makes collaboration easier:
+- a quick status bar summary
+- an executive dashboard for at-a-glance scanning
+- a compact dashboard for daily monitoring
+- configurable local or remote endpoint support
 
-- teams can share the same extension
-- contributors can improve the dashboard UX
-- users on other devices can point the extension to a compatible OpenUsage endpoint
+## Important requirement
 
-## How it works
+This extension depends on the **OpenUsage app**.
 
-The extension reads usage data from:
+It does **not** collect usage data by itself.
+
+By default it reads:
 
 ```text
 http://127.0.0.1:6736/v1/usage
 ```
 
-That endpoint is provided by the local OpenUsage app.
+That endpoint is provided by OpenUsage.
 
-The extension does not manage your credentials directly. It only displays what OpenUsage already exposes.
+This means:
+
+- OpenUsage must be installed
+- OpenUsage must be running
+- if OpenUsage is closed, unreachable, or not exposing the API, the extension can open but it cannot show live data
+
+Right now the extension is designed around **live data**, not offline cached snapshots.
 
 ## Features
 
@@ -38,32 +53,28 @@ The extension does not manage your credentials directly. It only displays what O
 - detailed webview dashboard
 - `Executive` and `Compact` view modes
 - provider tabs for `Codex`, `Copilot`, and other available sources
-- progress bars with semantic states
+- semantic progress bars for limits
 - relative reset countdowns
-- trend bars for recent usage
+- usage trend bars
 - configurable endpoint and refresh interval
 
 ## Installation
 
-### Option 1: Install from VSIX
+### Install from VSIX
 
-The packaged file is available here:
-
-- [openusage-monitor-0.0.1.vsix](/Users/carminecoppola/Documents/Codex/2026-07-08/voglio-usare-questo-sul-mio-computer/outputs/openusage-monitor-0.0.1.vsix)
-
-Install it with:
+Download a release `.vsix` and install it with:
 
 ```bash
-code --install-extension outputs/openusage-monitor-0.0.1.vsix
+code --install-extension openusage-monitor-0.0.1.vsix
 ```
 
-Or from VS Code:
+Or in VS Code:
 
 1. Open the Command Palette
 2. Run `Extensions: Install from VSIX...`
 3. Select the `.vsix` file
 
-### Option 2: Run from source
+### Run from source
 
 ```bash
 npm install
@@ -71,6 +82,15 @@ npm run build
 ```
 
 Then open the project in VS Code and press `F5`.
+
+## How to use
+
+1. Install and open the OpenUsage app
+2. Make sure the local endpoint is available
+3. Open VS Code
+4. Run `OpenUsage: Show Details`
+
+You can also use the status bar summary immediately after activation.
 
 ## Configuration
 
@@ -83,15 +103,14 @@ Available settings:
 
 ## Raspberry Pi and other devices
 
-This extension can also run on Raspberry Pi if VS Code or Code-OSS is available there.
+The extension itself is portable and can run on Raspberry Pi if you use VS Code or Code-OSS there.
 
-Important note:
+The important part is the data source:
 
-- the extension itself is portable
-- OpenUsage the macOS app is not the same thing as the extension
-- on Raspberry Pi you need a reachable endpoint that returns OpenUsage-compatible data
+- the extension can run anywhere
+- but it still needs an OpenUsage-compatible endpoint
 
-That means you have two practical setups:
+Two useful setups:
 
 1. Run the extension on Raspberry Pi and point it to a remote endpoint, for example your Mac:
 
@@ -99,17 +118,17 @@ That means you have two practical setups:
 openusage.endpoint = http://YOUR-MAC-IP:6736/v1/usage
 ```
 
-2. Run the extension on any machine that already has a compatible OpenUsage endpoint locally
+2. Run the extension on any machine that already exposes a compatible local endpoint
 
 ## Collaboration
 
-This repository is set up to be collaborative:
+This repository is structured to be easy to share and improve:
 
 - MIT license
 - contribution guide
-- changelog
 - code of conduct
-- GitHub Actions workflow to build and package the extension
+- changelog
+- GitHub Actions packaging workflow
 
 If you want to contribute:
 
@@ -132,17 +151,17 @@ npm run build
 npm run package
 ```
 
-## Suggested GitHub repository name
+## Recommended repository name
 
-Recommended repository name:
+Recommended GitHub repository name:
 
 ```text
 openusage-vscode-monitor
 ```
 
-This is clear, searchable, and immediately understandable for other developers.
+This name is clear, searchable, and makes immediate sense to other developers.
 
-## Roadmap ideas
+## Roadmap
 
 - publish to Open VSX
 - publish to VS Code Marketplace
